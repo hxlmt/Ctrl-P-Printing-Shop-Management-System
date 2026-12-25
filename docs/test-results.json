@@ -1,0 +1,58 @@
+[
+  {
+    "scenario": "guest-bank",
+    "exit": 0,
+    "passed": true,
+    "tail": "ts\n\n-------------------------\n\n7.  View Cart\n\n8.  Checkout\n\n9.  Order History\n\n10. Back to previous menu\n\n11. Exit\n\nChoose an option (1-11): \nBye! See you next time! ^^\n\nBye! See you next time! ^^\n\nTEST PASS: guest-bank\n",
+    "stderr": ""
+  },
+  {
+    "scenario": "member-card",
+    "exit": 0,
+    "passed": true,
+    "tail": "s\n\n-------------------------\n\n7.  View Cart\n\n8.  Checkout\n\n9.  Order History\n\n10. Back to previous menu\n\n11. Exit\n\nChoose an option (1-11): \nBye! See you next time! ^^\n\nBye! See you next time! ^^\n\nTEST PASS: member-card\n",
+    "stderr": ""
+  },
+  {
+    "scenario": "new-member-wallet",
+    "exit": 0,
+    "passed": true,
+    "tail": "----------------------\n\n7.  View Cart\n\n8.  Checkout\n\n9.  Order History\n\n10. Back to previous menu\n\n11. Exit\n\nChoose an option (1-11): \nBye! See you next time! ^^\n\nBye! See you next time! ^^\n\nTEST PASS: new-member-wallet\n",
+    "stderr": ""
+  },
+  {
+    "scenario": "large-guest-bank",
+    "exit": 0,
+    "passed": true,
+    "tail": "-----------------------\n\n7.  View Cart\n\n8.  Checkout\n\n9.  Order History\n\n10. Back to previous menu\n\n11. Exit\n\nChoose an option (1-11): \nBye! See you next time! ^^\n\nBye! See you next time! ^^\n\nTEST PASS: large-guest-bank\n",
+    "stderr": ""
+  },
+  {
+    "scenario": "large-member-card",
+    "exit": 0,
+    "passed": true,
+    "tail": "----------------------\n\n7.  View Cart\n\n8.  Checkout\n\n9.  Order History\n\n10. Back to previous menu\n\n11. Exit\n\nChoose an option (1-11): \nBye! See you next time! ^^\n\nBye! See you next time! ^^\n\nTEST PASS: large-member-card\n",
+    "stderr": ""
+  },
+  {
+    "scenario": "large-new-member-wallet",
+    "exit": 0,
+    "passed": true,
+    "tail": "----------------\n\n7.  View Cart\n\n8.  Checkout\n\n9.  Order History\n\n10. Back to previous menu\n\n11. Exit\n\nChoose an option (1-11): \nBye! See you next time! ^^\n\nBye! See you next time! ^^\n\nTEST PASS: large-new-member-wallet\n",
+    "stderr": ""
+  },
+  {
+    "scenario": "cancel",
+    "exit": 0,
+    "passed": true,
+    "tail": " Gifts\n\n-------------------------\n\n7.  View Cart\n\n8.  Checkout\n\n9.  Order History\n\n10. Back to previous menu\n\n11. Exit\n\nChoose an option (1-11): \nBye! See you next time! ^^\n\nBye! See you next time! ^^\n\nTEST PASS: cancel\n",
+    "stderr": ""
+  },
+  {
+    "scenario": "insufficient-stock",
+    "exit": 0,
+    "passed": true,
+    "tail": "---------------------\n\n7.  View Cart\n\n8.  Checkout\n\n9.  Order History\n\n10. Back to previous menu\n\n11. Exit\n\nChoose an option (1-11): \nBye! See you next time! ^^\n\nBye! See you next time! ^^\n\nTEST PASS: insufficient-stock\n",
+    "stderr": ""
+  }
+]

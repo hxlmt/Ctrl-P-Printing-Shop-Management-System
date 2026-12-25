@@ -1,0 +1,21 @@
+# Local executables and compiler output
+*.exe
+*.o
+*.obj
+*.out
+*.pdb
+*.ilk
+build/
+debug/
+release/
+
+# Test and Python caches
+*.log
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local OS files
+.DS_Store
+Thumbs.db
+Desktop.ini

@@ -1,5 +1,6 @@
 ﻿#include <iostream>
 #include <iomanip>
+#include <cmath> // std::ceil used when rounding printing prices
 #include <windows.h> //for colour
 #include <string>
 #include <vector>
@@ -28,6 +29,8 @@ struct OrderDetails {      // Structure for complete order details
     string deliveryAddress = "";
     double totalAmount = 0.0;
     double discountPercent = 0.0;
+    double memberDiscountPercent = 0.0;
+    double minimumSpendDiscountPercent = 0.0;
     double discountAmount = 0.0;
     double finalAmount = 0.0;
     string paymentMethod = "";
@@ -36,6 +39,22 @@ struct OrderDetails {      // Structure for complete order details
 
     vector<OrderItem> items; // List of items in the order
 };
+
+// Use the same tax-inclusive discount basis on every checkout screen.
+static void calculateOrderTotals(OrderDetails& order) {
+    order.discountPercent = order.memberDiscountPercent + order.minimumSpendDiscountPercent;
+    const double subtotalWithTax = order.totalAmount * 1.06;
+    order.discountAmount = subtotalWithTax * (order.discountPercent / 100.0);
+    order.finalAmount = subtotalWithTax - order.discountAmount;
+}
+
+static void displayDiscountBreakdown(const OrderDetails& order) {
+    cout << fixed << setprecision(2);
+    cout << "Membership Discount\t: " << order.memberDiscountPercent << "%" << endl;
+    cout << "Minimum Spend Discount: " << order.minimumSpendDiscountPercent << "%" << endl;
+    cout << "Total Discount\t: " << order.discountPercent << "%" << endl;
+    cout << "Discount Amount\t: RM " << order.discountAmount << endl;
+}
 
 struct CartItem {           // Structure for shopping cart items
     string serviceName = "";
@@ -2988,9 +3007,7 @@ int checkout() {
 
     // Calculate tax and final amount
     double serviceTax = currentOrder.totalAmount * 0.06;
-    double subtotalWithTax = currentOrder.totalAmount + serviceTax;
-    currentOrder.discountAmount = subtotalWithTax * (currentOrder.discountPercent / 100.0);
-    currentOrder.finalAmount = subtotalWithTax - currentOrder.discountAmount;
+    calculateOrderTotals(currentOrder);
 
     // Second confirmation (with discounts and tax)
     system("CLS");
@@ -3018,7 +3035,7 @@ int checkout() {
     cout << "------------------------------------------------------------------------------------------------------------\n";
     cout << "Subtotal\t: RM" << fixed << setprecision(2) << currentOrder.totalAmount << endl;
     cout << "Service Tax (6%): RM" << serviceTax << endl;
-    cout << "Discount\t: RM" << currentOrder.discountAmount << endl;
+    displayDiscountBreakdown(currentOrder);
     cout << "Final Amount\t: RM" << currentOrder.finalAmount << endl;
 
     cout << "\nProceed to payment? (Y/N): ";
@@ -3279,39 +3296,18 @@ int processCustomer(vector<Member>& members, OrderDetails& order) {
         minSpendDiscount = 0.0;  // No minimum spend discount
     }
 
-    // Calculate total discount
-    // For members: member discount + minimum spend discount
-    // For guests: only minimum spend discount
-    if (order.isMember) {
-        order.discountPercent = memberDiscount + minSpendDiscount;
-    }
-    else {
-        order.discountPercent = minSpendDiscount;
-    }
-
-    // Calculate discount amount and final amount
-    order.discountAmount = order.totalAmount * (order.discountPercent / 100.0);
-    order.finalAmount = order.totalAmount - order.discountAmount;
+    order.memberDiscountPercent = order.isMember ? memberDiscount : 0.0;
+    order.minimumSpendDiscountPercent = minSpendDiscount;
+    calculateOrderTotals(order);
 
     // Display discount information
     cout << fixed << setprecision(2);
     cout << "\n[Discount Information]\n\n";
 
-    if (order.isMember && memberDiscount > 0) {
-        cout << "Member Discount\t: " << memberDiscount << "%\n";
-    }
-
-    if (minSpendDiscount > 0) {
-        cout << "Minimum Spend Discount: " << minSpendDiscount << "%\n";
-    }
-
-    if (order.discountPercent > 0) {
-        cout << "\nTotal Discount\t: " << order.discountPercent << "%\n";
-        cout << "Discount Amount\t: RM " << order.discountAmount << "\n";
-    }
-    else {
-        cout << "No discount available.\n";
-    }
+    cout << "Subtotal\t: RM " << order.totalAmount << endl;
+    cout << "Service Tax (6%): RM " << order.totalAmount * 0.06 << endl;
+    cout << "Subtotal with Tax: RM " << order.totalAmount * 1.06 << endl;
+    displayDiscountBreakdown(order);
 
     cout << "\nFinal Amount\t: RM " << order.finalAmount << endl;
 
@@ -3561,8 +3557,7 @@ void displayReceipt(OrderDetails& order) {
 
     double serviceTax = order.totalAmount * 0.06; // 6% service tax
     double subtotal = order.totalAmount + serviceTax;
-    order.discountAmount = subtotal * (order.discountPercent / 100.0);
-    order.finalAmount = subtotal - order.discountAmount;
+    calculateOrderTotals(order);
 
     system("CLS");
     cout << "\n\n";
@@ -3599,12 +3594,7 @@ void displayReceipt(OrderDetails& order) {
     cout << "Service tax (6%)\t: RM " << serviceTax << endl;
     cout << "Subtotal\t\t: RM " << subtotal << endl;
 
-    if (order.isMember) {
-        cout << "Membership Discount\t: RM " << order.discountAmount << endl;
-    }
-    else {
-        cout << "Membership Discount\t: RM 0.00" << endl;
-    }
+    displayDiscountBreakdown(order);
 
     cout << "------------------------------------------------------------------------------------------------------------" << endl << endl;
     cout << "TOTAL PAYABLE\t\t: RM " << order.finalAmount << endl;
